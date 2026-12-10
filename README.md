@@ -1,12 +1,12 @@
 # Hybrid search: BM25 + vector vs vector-only
 
-Does adding keyword search (BM25) to vector search actually help a RAG system? This repo measures it on a fixed question set instead of guessing.
+Does adding keyword search (BM25) to vector search actually help a RAG system? I measured it on a fixed question set instead of guessing.
 
 ![hit@1 by method](assets/hit-at-1.png)
 
-## The problem
+## Why I built this
 
-Vector search is good at meaning ("how long do tokens last?") but weak at exact strings that matter in technical docs: config keys, header names, CLI commands, error codes. BM25 is the opposite. Hybrid search runs both and merges the rankings. The question is how much it helps, and where.
+Vector search is good at meaning ("how long do tokens last?") but weak at exact strings that matter in technical docs: config keys, header names, CLI commands, error codes. BM25 is the opposite. Hybrid search runs both and merges the rankings. I wanted to see how much it helps, and where.
 
 ## How it works
 
@@ -29,7 +29,7 @@ flowchart LR
 Two query sets:
 
 - **Paraphrased questions** (26): the natural-language questions from the [RAG eval harness](https://github.com/Mazhar905/rag-eval-harness).
-- **Keyword / identifier queries** (12): short queries such as `X-Quill-Signature`, `QUILL_INDEXER_INTERVAL` or `quillstackd reindex`.
+- **Keyword / identifier queries** (12): short queries I wrote, such as `X-Quill-Signature`, `QUILL_INDEXER_INTERVAL` or `quillstackd reindex`.
 
 | Query set | Method | hit@1 | hit@3 | hit@5 | MRR |
 |---|---|---|---|---|---|
@@ -42,17 +42,17 @@ Two query sets:
 
 Per-query misses are in [`results/comparison.md`](results/comparison.md).
 
-**What this shows**
+**What I found**
 
 - On natural questions, hybrid put the right page first most often (25 of 26), ahead of both single methods.
 - On exact identifiers, vector-only struggled (right page first in only 5 of 12). Hybrid fixed most of that, but plain BM25 was still better at rank 1, because RRF gives the vector ranking equal weight even when it is clearly wrong.
 - At k = 3 and above, hybrid and BM25 both found every page. For a RAG bot that sends the top 5 chunks to the model, the gain is mainly in ranking, not recall.
 
-**Limits (read before quoting these numbers)**
+**Limits**
 
 - The corpus is tiny (18 chunks) and synthetic, and the query sets are small (26 and 12). A difference of one query is 4 to 8 points. Treat this as directional.
-- The keyword queries were written by looking at the docs, which favours BM25.
-- No tuning: RRF k = 60 and pool = 20 are the common defaults. A weighted fusion, or routing identifier-looking queries to BM25, would likely close the keyword gap. That is the obvious next experiment.
+- I wrote the keyword queries while looking at the docs, which favours BM25.
+- No tuning: RRF k = 60 and pool = 20 are the common defaults. A weighted fusion, or routing identifier-looking queries to BM25, would likely close the keyword gap. That's my next experiment.
 
 ## Run it
 
