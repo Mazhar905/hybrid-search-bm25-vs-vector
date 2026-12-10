@@ -1,0 +1,28 @@
+{"id": "q01", "question": "What port does the Quillstack API server use by default?", "expected_answer": "8740", "expected_pages": ["01-overview.md", "03-configuration.md"]}
+{"id": "q02", "question": "How long are API tokens valid by default?", "expected_answer": "90 days", "expected_pages": ["04-authentication.md", "10-troubleshooting.md"]}
+{"id": "q03", "question": "What is the longest an admin can set the token lifetime to?", "expected_answer": "365 days, via the auth.token_ttl setting", "expected_pages": ["04-authentication.md"]}
+{"id": "q04", "question": "What HTTP status does a request get when the token is missing the required scope?", "expected_answer": "HTTP 403", "expected_pages": ["04-authentication.md"]}
+{"id": "q05", "question": "What prefix do production API tokens start with?", "expected_answer": "qs_live_", "expected_pages": ["04-authentication.md", "12-changelog.md"]}
+{"id": "q06", "question": "How many requests per minute can one token make to the search endpoint?", "expected_answer": "60 requests per minute", "expected_pages": ["07-rate-limits.md", "12-changelog.md"]}
+{"id": "q07", "question": "Which header tells me how long to wait after hitting a rate limit?", "expected_answer": "The Retry-After header, sent with HTTP 429", "expected_pages": ["07-rate-limits.md"]}
+{"id": "q08", "question": "How long can it take for a new note to appear in search results?", "expected_answer": "Up to 30 seconds, because the indexer runs every 30 seconds", "expected_pages": ["06-search.md", "10-troubleshooting.md", "01-overview.md"]}
+{"id": "q09", "question": "How do I search only notes with the tag work?", "expected_answer": "Use the filter tag:work in the search query", "expected_pages": ["06-search.md"]}
+{"id": "q10", "question": "What is the maximum number of results the search endpoint returns?", "expected_answer": "50 results per request", "expected_pages": ["06-search.md"]}
+{"id": "q11", "question": "How long do deleted notes stay in the trash?", "expected_answer": "30 days, then they are deleted forever", "expected_pages": ["05-notes-api.md"]}
+{"id": "q12", "question": "How do I bring back a note I deleted?", "expected_answer": "POST /v1/notes/{id}/restore", "expected_pages": ["05-notes-api.md", "12-changelog.md"]}
+{"id": "q13", "question": "What is the maximum length of a note title?", "expected_answer": "200 characters", "expected_pages": ["05-notes-api.md"]}
+{"id": "q14", "question": "What is the default and maximum page size when listing notes?", "expected_answer": "Default 25, maximum 100", "expected_pages": ["05-notes-api.md"]}
+{"id": "q15", "question": "How many times does Quillstack retry a failed webhook delivery?", "expected_answer": "Up to 5 times, after 1, 2, 4, 8 and 16 minutes", "expected_pages": ["08-webhooks.md"]}
+{"id": "q16", "question": "How do I verify that a webhook really came from Quillstack?", "expected_answer": "Check the X-Quill-Signature header, an HMAC-SHA256 of the raw body made with the signing secret", "expected_pages": ["08-webhooks.md"]}
+{"id": "q17", "question": "When is a webhook disabled automatically?", "expected_answer": "After 50 failed deliveries in a row", "expected_pages": ["08-webhooks.md", "10-troubleshooting.md"]}
+{"id": "q18", "question": "Does a backup include the search index?", "expected_answer": "No. The index is rebuilt on restore.", "expected_pages": ["09-backup-restore.md"]}
+{"id": "q19", "question": "Can I still export notes as XML?", "expected_answer": "No, XML export was removed in version 3.0; use quillstackd export --format jsonl", "expected_pages": ["09-backup-restore.md", "12-changelog.md", "01-overview.md"]}
+{"id": "q20", "question": "Which PostgreSQL version is required for clustered installs?", "expected_answer": "PostgreSQL 14 or newer", "expected_pages": ["03-configuration.md", "12-changelog.md"]}
+{"id": "q21", "question": "How do I change the log level without restarting the server?", "expected_answer": "Change log.level and send the process a SIGHUP", "expected_pages": ["03-configuration.md", "10-troubleshooting.md"]}
+{"id": "q22", "question": "What does the error 'database is locked' mean?", "expected_answer": "Two Quillstack processes are using the same SQLite file; use PostgreSQL for more than one node", "expected_pages": ["10-troubleshooting.md"]}
+{"id": "q23", "question": "How long does a user invite stay valid?", "expected_answer": "7 days", "expected_pages": ["11-users-and-roles.md"]}
+{"id": "q24", "question": "What happens to the old owner after a workspace transfer?", "expected_answer": "The old owner becomes an admin", "expected_pages": ["11-users-and-roles.md"]}
+{"id": "q25", "question": "Is Windows supported?", "expected_answer": "No, Windows is not supported; use WSL2", "expected_pages": ["02-installation.md"]}
+{"id": "q26", "question": "How much RAM is recommended for more than 50,000 notes?", "expected_answer": "4 GB", "expected_pages": ["02-installation.md"]}
+{"id": "q27", "question": "Does Quillstack support single sign-on with SAML?", "expected_answer": "NOT_IN_DOCS", "expected_pages": []}
+{"id": "q28", "question": "How much does the hosted Quillstack cloud plan cost per month?", "expected_answer": "NOT_IN_DOCS", "expected_pages": []}

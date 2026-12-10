@@ -1,0 +1,12 @@
+{"id": "k01", "question": "QUILL_INDEXER_INTERVAL", "expected_pages": ["03-configuration.md"]}
+{"id": "k02", "question": "X-Quill-Signature", "expected_pages": ["08-webhooks.md"]}
+{"id": "k03", "question": "qs_test_ token", "expected_pages": ["04-authentication.md"]}
+{"id": "k04", "question": "quillstackd reindex", "expected_pages": ["10-troubleshooting.md"]}
+{"id": "k05", "question": "X-RateLimit-Reset header", "expected_pages": ["07-rate-limits.md"]}
+{"id": "k06", "question": "ratelimit.search_per_minute", "expected_pages": ["07-rate-limits.md"]}
+{"id": "k07", "question": "quillstackd workspace transfer", "expected_pages": ["11-users-and-roles.md"]}
+{"id": "k08", "question": "note.restored event", "expected_pages": ["08-webhooks.md"]}
+{"id": "k09", "question": "SIGHUP", "expected_pages": ["03-configuration.md", "10-troubleshooting.md"]}
+{"id": "k10", "question": "fld_123 folder filter", "expected_pages": ["06-search.md"]}
+{"id": "k11", "question": "WSL2", "expected_pages": ["02-installation.md"]}
+{"id": "k12", "question": "--format jsonl", "expected_pages": ["09-backup-restore.md", "12-changelog.md"]}
